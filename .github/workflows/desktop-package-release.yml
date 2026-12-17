@@ -1,0 +1,32 @@
+name: Desktop package release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: desktop-package-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install package tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext rpm desktop-file-utils
+      - name: Build and verify DEB and RPM packages
+        run: python3 scripts/build-desktop-release.py --rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-packages
+          path: dist/desktop-release/*
+          if-no-files-found: error
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("desktop-release.json"))["version"])')
+          gh release create "v$version" dist/desktop-release/* --target "$GITHUB_SHA" --title "v$version" --notes "Desktop icon and packaging update. Includes DEB, RPM, source, build metadata and SHA-256 checksums."

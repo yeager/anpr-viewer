@@ -111,3 +111,12 @@ update-desktop-database "$HOME/.local/share/applications"
 
 Package builders can use `DESTDIR="$package_root" PREFIX=/usr` with the same
 installer. No application binaries or user settings are changed by this script.
+
+## Desktop package release
+
+Run `python3 scripts/build-desktop-release.py --rpm` with gettext, dpkg, RPM and
+desktop-file-utils installed. The builder validates launcher/icon pairs, creates
+DEB and RPM packages, and writes source, build metadata and SHA-256 checksums.
+The **Desktop package release** workflow builds the exact selected commit and
+publishes a versioned GitHub release after package validation. Runtime dependencies
+are declared in `desktop-release.json`; package installation does not run pip.

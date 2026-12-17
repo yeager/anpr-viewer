@@ -1,0 +1,12 @@
+{
+  "name": "anpr-viewer",
+  "version": "0.4.1",
+  "module": "anpr_viewer",
+  "python_path": "src",
+  "entry": "anpr_viewer.main:main",
+  "icon": "se.danielnylander.anpr-viewer",
+  "description": "GTK4 license plate recognition from video streams and files",
+  "deb_depends": "gir1.2-adw-1, gir1.2-gtk-4.0, python3 (>= 3.10), python3-gi",
+  "rpm_depends": "gtk4, libadwaita, python3 >= 3.10, python3-gobject",
+  "license": "GPL-3.0-or-later"
+}
