@@ -16,3 +16,7 @@ anpr-viewer = "anpr_viewer.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.data-files]
+"share/icons/hicolor/scalable/apps" = ["data/icons/anpr-viewer.svg", "data/icons/se.danielnylander.anpr-viewer.svg"]
+"share/applications" = ["data/anpr-viewer.desktop"]
